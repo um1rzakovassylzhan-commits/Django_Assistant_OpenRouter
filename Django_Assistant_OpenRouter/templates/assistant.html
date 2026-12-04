@@ -1,0 +1,48 @@
+﻿<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Django Assistant</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f7f5; color: #162c26; font: 19px/1.55 system-ui, sans-serif; }
+main { max-width: 820px; margin: 7vh auto; padding: 0 22px 40px; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.03; margin: .3em 0; letter-spacing: -.045em; }
+h2 { margin: 0 0 .5em; font-size: 1.15em; }
+.mode { color: #28594d; }
+label { display: block; font-weight: 700; margin-bottom: 8px; }
+textarea { width: 100%; border: 1px solid #80958d; padding: 14px; border-radius: 8px; font: inherit; resize: vertical; }
+button { background: #174f40; color: white; border: 0; border-radius: 8px; font: inherit; padding: 9px 24px; margin-top: 12px; cursor: pointer; }
+section { background: #e3efe9; border-left: 4px solid #22624e; padding: 16px 20px; margin-top: 24px; overflow-wrap: anywhere; }
+.answer { white-space: pre-wrap; }
+.error, .errorlist { color: #9c2525; }
+</style>
+</head>
+<body>
+<main>
+<h1>Assistant</h1>
+{% if live_api %}
+<p class="mode">OpenRouter API режимі</p>
+{% else %}
+<p class="mode">API кілті енгізілмеген</p>
+{% endif %}
+<p>Мысал сұрақ: GET пен POST айырмасын қазақша 3 тармақпен түсіндір.</p>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.prompt.label_tag }}
+  {{ form.prompt.errors }}
+  {{ form.prompt }}
+  <button type="submit">Жіберу</button>
+</form>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if answer %}
+<section aria-label="Жауап">
+  <h2>{% if live_api %}Генерацияланған жауап{% else %}Үлгі жауап{% endif %}</h2>
+  <div class="answer">{{ answer }}</div>
+</section>
+{% endif %}
+</main>
+</body>
+</html>
+
